@@ -1,12 +1,14 @@
-local cloneref = (cloneref or function(o) return o end)
-local ps = cloneref(game:GetService "Players")
-local tw = cloneref(game:GetService "TweenService")
-local run = cloneref(game:GetService "RunService")
-local http = cloneref(game:GetService "HttpService")
-local uis = cloneref(game:GetService "UserInputService")
-local gui = cloneref(game:GetService "GuiService")
-local ms = cloneref(game:GetService "MarketplaceService")
-local cp = cloneref(game:GetService "ContentProvider")
+local cloneref = (cloneref or function(o)
+	return o
+end)
+local ps = cloneref(game:GetService("Players"))
+local tw = cloneref(game:GetService("TweenService"))
+local run = cloneref(game:GetService("RunService"))
+local http = cloneref(game:GetService("HttpService"))
+local uis = cloneref(game:GetService("UserInputService"))
+local gui = cloneref(game:GetService("GuiService"))
+local ms = cloneref(game:GetService("MarketplaceService"))
+local cp = cloneref(game:GetService("ContentProvider"))
 local lp = ps.LocalPlayer
 while not lp do
 	lp = ps.LocalPlayer
@@ -56,7 +58,9 @@ local PROVS = {
 	},
 }
 
-local function hasClip() return type(getclipboard or (Clipboard and Clipboard.get)) == "function" end
+local function hasClip()
+	return type(getclipboard or (Clipboard and Clipboard.get)) == "function"
+end
 local function rdClip()
 	local fn = getclipboard or (Clipboard and Clipboard.get) or nil
 	if type(fn) ~= "function" then
@@ -64,7 +68,7 @@ local function rdClip()
 	end
 	local ok, res = pcall(fn)
 	if ok and type(res) == "string" then
-		return res:match "^%s*(.-)%s*$", false
+		return res:match("^%s*(.-)%s*$"), false
 	end
 	return nil, false
 end
@@ -72,7 +76,9 @@ end
 local cfn = type(clonefunction) == "function" and clonefunction or nil
 local rEnv = type(getgenv) == "function" and ((cfn and cfn(getgenv)) or getgenv) or nil
 local env = (rEnv and rEnv()) or _G
-local function getgenv() return env end
+local function getgenv()
+	return env
+end
 
 pcall(function()
 	local fn = setthreadidentity or set_thread_identity or setidentity
@@ -131,12 +137,16 @@ pcall(function()
 	env.__VYNX_ToggleGui = nil
 	local tgs = {}
 	if gethui then
-		pcall(function() tins(tgs, gethui()) end)
+		pcall(function()
+			tins(tgs, gethui())
+		end)
 	end
-	pcall(function() tins(tgs, cloneref(game:GetService "CoreGui")) end)
+	pcall(function()
+		tins(tgs, cloneref(game:GetService("CoreGui")))
+	end)
 	pcall(function()
 		local c = ps.LocalPlayer
-		if c and c:FindFirstChild "PlayerGui" then
+		if c and c:FindFirstChild("PlayerGui") then
 			tins(tgs, c.PlayerGui)
 		end
 	end)
@@ -174,7 +184,7 @@ local rHui = (type(gethui) == "function" and gethui) or nil
 local function sHui()
 	local ok, t = pcall(function()
 		local h = rHui and rHui()
-		if h and h:IsA "Instance" then
+		if h and h:IsA("Instance") then
 			return h
 		end
 	end)
@@ -182,11 +192,13 @@ local function sHui()
 		return t
 	end
 	local c = ps.LocalPlayer
-	local pg = c and (c:FindFirstChild "PlayerGui" or c:WaitForChild("PlayerGui", 2))
-	return pg or cloneref(game:GetService "CoreGui")
+	local pg = c and (c:FindFirstChild("PlayerGui") or c:WaitForChild("PlayerGui", 2))
+	return pg or cloneref(game:GetService("CoreGui"))
 end
 local gethui = sHui
-pcall(function() env.gethui = sHui end)
+pcall(function()
+	env.gethui = sHui
+end)
 
 local sLs = (cfn and cfn(loadstring)) or loadstring
 local sPc = (cfn and cfn(pcall)) or pcall
@@ -200,7 +212,7 @@ local sReq = (function()
 end)()
 local baseC = {}
 if sIsC then
-	for _, fn in ipairs { sLs, sPc, sHg, sReq } do
+	for _, fn in ipairs({ sLs, sPc, sHg, sReq }) do
 		if type(fn) == "function" then
 			baseC[fn] = sIsC(fn) == true
 		end
@@ -352,7 +364,7 @@ local function getHwid()
 	end)
 	if id == "" then
 		pcall(function()
-			local ras = cloneref(game:GetService "RbxAnalyticsService")
+			local ras = cloneref(game:GetService("RbxAnalyticsService"))
 			id = tostring(ras:GetClientId() or "")
 		end)
 	end
@@ -411,69 +423,71 @@ local isMob = (function()
 		return true
 	end
 	local ten = false
-	pcall(function() ten = gui:IsTenFootInterface() end)
+	pcall(function()
+		ten = gui:IsTenFootInterface()
+	end)
 	return (uis.TouchEnabled and not uis.KeyboardEnabled) or (ten == false and uis.TouchEnabled)
 end)()
 
 local sIcons = {
 	["move"] = {
-		Url = "rbxassetid://10734900011",
-		ImageRectOffset = Vector2.zero,
-		ImageRectSize = Vector2.zero,
+		Url = "rbxassetid://136111683851629",
+		ImageRectOffset = Vector2.new(775, 450),
+		ImageRectSize = Vector2.new(24, 24),
 		Custom = true,
 	},
 	["move-diagonal-2"] = {
-		Url = "rbxassetid://10734898934",
-		ImageRectOffset = Vector2.zero,
-		ImageRectSize = Vector2.zero,
+		Url = "rbxassetid://136111683851629",
+		ImageRectOffset = Vector2.new(300, 900),
+		ImageRectSize = Vector2.new(24, 24),
 		Custom = true,
 	},
 	["gem"] = {
-		Url = "rbxassetid://10734966248",
-		ImageRectOffset = Vector2.zero,
-		ImageRectSize = Vector2.zero,
+		Url = "rbxassetid://136111683851629",
+		ImageRectOffset = Vector2.new(850, 750),
+		ImageRectSize = Vector2.new(24, 24),
 		Custom = true,
 	},
 	["key"] = {
-		Url = "rbxassetid://10723416652",
-		ImageRectOffset = Vector2.zero,
-		ImageRectSize = Vector2.zero,
+		Url = "rbxassetid://136111683851629",
+		ImageRectOffset = Vector2.new(600, 900),
+		ImageRectSize = Vector2.new(24, 24),
 		Custom = true,
 	},
 	["shield-check"] = {
-		Url = "rbxassetid://10734951847",
-		ImageRectOffset = Vector2.zero,
-		ImageRectSize = Vector2.zero,
+		Url = "rbxassetid://136111683851629",
+		ImageRectOffset = Vector2.new(600, 900),
+		ImageRectSize = Vector2.new(24, 24),
 		Custom = true,
 	},
 	["shield"] = {
-		Url = "rbxassetid://10734951847",
-		ImageRectOffset = Vector2.zero,
-		ImageRectSize = Vector2.zero,
+		Url = "rbxassetid://136111683851629",
+		ImageRectOffset = Vector2.new(750, 775),
+		ImageRectSize = Vector2.new(24, 24),
 		Custom = true,
 	},
 	["shield-alert"] = {
-		Url = "rbxassetid://10734951173",
-		ImageRectOffset = Vector2.zero,
-		ImageRectSize = Vector2.zero,
+		Url = "rbxassetid://136111683851629",
+		ImageRectOffset = Vector2.new(650, 850),
+		ImageRectSize = Vector2.new(24, 24),
 		Custom = true,
 	},
 	["users"] = {
-		Url = "rbxassetid://10747373426",
-		ImageRectOffset = Vector2.zero,
-		ImageRectSize = Vector2.zero,
+		Url = "rbxassetid://135883070486325",
+		ImageRectOffset = Vector2.new(325, 125),
+		ImageRectSize = Vector2.new(24, 24),
 		Custom = true,
 	},
 	["settings"] = {
-		Url = "rbxassetid://10734950309",
-		ImageRectOffset = Vector2.zero,
-		ImageRectSize = Vector2.zero,
+		Url = "rbxassetid://136111683851629",
+		ImageRectOffset = Vector2.new(825, 675),
+		ImageRectSize = Vector2.new(24, 24),
 		Custom = true,
 	},
 	["search"] = {
-		Url = "rbxassetid://10734944444",
-		ImageRectOffset = Vector2.zero,
-		ImageRectSize = Vector2.zero,
+		Url = "rbxassetid://136111683851629",
+		ImageRectOffset = Vector2.new(75, 675),
+		ImageRectSize = Vector2.new(24, 24),
 		Custom = true,
 	},
 }
@@ -543,18 +557,18 @@ local function ldMod(rel)
 			return fn()
 		end
 	end
-	local res = hReq { Url = repo .. rel, Method = "GET" }
+	local res = hReq({ Url = repo .. rel, Method = "GET" })
 	local body = res and (res.StatusCode == nil or res.StatusCode == 200) and type(res.Body) == "string" and res.Body
 		or nil
 	if body and #body > 0 then
 		local dig = sha(body)
 		if writefile and makefolder and dig then
 			pcall(function()
-				if not (isfolder and isfolder "Obsidian") then
-					makefolder "Obsidian"
+				if not (isfolder and isfolder("Obsidian")) then
+					makefolder("Obsidian")
 				end
-				if not (isfolder and isfolder "Obsidian/addons") then
-					makefolder "Obsidian/addons"
+				if not (isfolder and isfolder("Obsidian/addons")) then
+					makefolder("Obsidian/addons")
 				end
 				writefile("Obsidian/" .. rel, body)
 				writefile("Obsidian/" .. rel .. ".sig", dTag("obsidian:" .. rel .. ":" .. dig))
@@ -571,7 +585,7 @@ end
 local KFILE = "VYNX/Key/verified_key.dat"
 local function ensDir()
 	if makefolder then
-		for _, d in ipairs { "VYNX", "VYNX/Configs", "VYNX/Key" } do
+		for _, d in ipairs({ "VYNX", "VYNX/Configs", "VYNX/Key" }) do
 			if not (isfolder and isfolder(d)) then
 				pcall(makefolder, d)
 			end
@@ -586,7 +600,7 @@ local function safeGA(path)
 		return nil
 	end
 	local ok, res = pcall(ga, path)
-	if ok and type(res) == "string" and #res > 0 and (res:match "^rbxasset://" or res:match "^content://") then
+	if ok and type(res) == "string" and #res > 0 and (res:match("^rbxasset://") or res:match("^content://")) then
 		return res
 	end
 	return nil
@@ -598,21 +612,19 @@ local function resImg(id)
 	end
 	local sid = tostring(id):gsub("%D", "")
 	local ck = "__VYNX_RESOLVED_" .. (sid ~= "" and sid or tostring(id))
-	if env[ck] then
-		return env[ck]
+	local cached = env[ck]
+	if type(cached) == "string" and #cached > 0 and (cached:match("^rbxassetid://") or not isMob) then
+		return cached
 	end
-	if not isMob then
-		local lmap = {
-			["89681834796147"] = "VYNX/vynx_emblem_white_hd.png",
-			["88687035410708"] = "VYNX/discord_server_icon.png",
-		}
-		local lpth = lmap[sid]
-		if lpth then
-			local cust = safeGA(lpth)
-			if cust then
-				env[ck] = cust
-				return cust
-			end
+	local lmap = {
+		["89681834796147"] = "VYNX/vynx_emblem_white_hd.png",
+		["88687035410708"] = "VYNX/discord_server_icon.png",
+	}
+	local lpth = lmap[sid]
+	if lpth and isfile and isfile(lpth) then
+		local cust = safeGA(lpth)
+		if cust and (not isMob or cust:match("^rbxasset") or cust:match("^file://")) then
+			return cust
 		end
 	end
 	if #sid > 0 then
@@ -658,7 +670,7 @@ local function bindWebImg(im, fbLbl, path, url)
 		end
 	end
 	task.spawn(function()
-		local r = hReq { Url = url, Method = "GET" }
+		local r = hReq({ Url = url, Method = "GET" })
 		local b = r and (r.StatusCode == nil or r.StatusCode == 200) and r.Body or nil
 		if isPngOrJpg(b) and writefile then
 			ensDir()
@@ -668,20 +680,14 @@ local function bindWebImg(im, fbLbl, path, url)
 	end)
 end
 
-task.spawn(
-	function()
-		pcall(cp.PreloadAsync, cp, {
-			"rbxassetid://89681834796147",
-			"rbxassetid://88687035410708",
-			"rbxassetid://10723416652",
-			"rbxassetid://10734951847",
-			"rbxassetid://10734966248",
-			"rbxassetid://10734900011",
-			"rbxassetid://10734898934",
-			"rbxassetid://10747373426",
-		})
-	end
-)
+task.spawn(function()
+	pcall(cp.PreloadAsync, cp, {
+		"rbxassetid://89681834796147",
+		"rbxassetid://88687035410708",
+		"rbxassetid://135883070486325",
+		"rbxassetid://136111683851629",
+	})
+end)
 
 local function xEnc(str, sec)
 	local out = {}
@@ -755,7 +761,7 @@ local function saveKey(k, ttl)
 		local enc = xEnc(ck, kSec())
 		local exp = os.time() + (ttl or curProv.ttl or 43200)
 		keyExp = exp
-		local hh = dTag "hwid"
+		local hh = dTag("hwid")
 		local okJ, js = pcall(http.JSONEncode, http, {
 			v = 2,
 			h = hh,
@@ -778,7 +784,7 @@ local function loadKey()
 		if ok and type(raw) == "string" and #raw > 0 then
 			local okD, o = pcall(http.JSONDecode, http, raw)
 			if okD and type(o) == "table" and o.v == 2 and type(o.d) == "string" and type(o.e) == "number" then
-				local hh = dTag "hwid"
+				local hh = dTag("hwid")
 				if o.h == hh and o.s == dTag(hh .. ":" .. tostring(o.e) .. ":" .. o.d) and os.time() < o.e then
 					local dec = xDec(o.d, kSec())
 					if dec and #dec > 0 then
@@ -799,47 +805,125 @@ local function loadKey()
 	return nil
 end
 
+local CF_EVENT_URL = "https://vynx-delivery.vynx-studio-auth.workers.dev/event"
+local tamperSent = false
+local function getExecName()
+	local n = "unknown"
+	pcall(function()
+		local fn = env.identifyexecutor or _G.identifyexecutor or env.getexecutorname or _G.getexecutorname
+		if type(fn) == "function" then
+			local a, b = fn()
+			if type(a) == "string" and #a > 0 then
+				n = b and (a .. " " .. tostring(b)) or a
+			end
+		end
+	end)
+	return tostring(n):sub(1, 48)
+end
+
+local function sendEvent(evName, extra, sync)
+	if type(sReq) ~= "function" then
+		return nil
+	end
+	local hRaw = getHwid()
+	local hHash = (hRaw ~= "" and (sha(hRaw) or hRaw)) or ""
+	local payload = {
+		event = evName,
+		username = lp and lp.Name or "",
+		userId = lp and tostring(lp.UserId) or "",
+		placeId = tostring(game.PlaceId),
+		jobId = tostring(game.JobId or ""),
+		executor = getExecName(),
+		hwidHash = hHash,
+	}
+	if type(extra) == "table" then
+		for k, v in pairs(extra) do
+			payload[k] = v
+		end
+	end
+	local okJ, bodyStr = pcall(http.JSONEncode, http, payload)
+	if not okJ or type(bodyStr) ~= "string" then
+		return nil
+	end
+	local reqOpts = {
+		Url = CF_EVENT_URL,
+		Method = "POST",
+		Headers = {
+			["Content-Type"] = "application/json",
+			["x-vynx-exec"] = payload.executor,
+			["x-vynx-user"] = payload.username,
+			["x-vynx-uid"] = payload.userId,
+			["x-vynx-pid"] = payload.placeId,
+			["x-vynx-job"] = payload.jobId,
+			["x-vynx-hwid"] = payload.hwidHash,
+		},
+		Body = bodyStr,
+	}
+	if sync then
+		local okR, res = pcall(sReq, reqOpts)
+		if okR and type(res) == "table" and type(res.Body) == "string" then
+			local okD, dec = pcall(http.JSONDecode, http, res.Body)
+			if okD and type(dec) == "table" then
+				return dec
+			end
+		end
+		return nil
+	end
+	task.spawn(function()
+		pcall(sReq, reqOpts)
+	end)
+	return nil
+end
+
 local JHASH = {
 	["393b8926b06b31e3f6ec51d6e4f60541bdd462fb976b9806ad0bcc0b17d2a551"] = true,
 }
 local jMod, jChk, jLnk = nil, nil, nil
+local function repTamper(why)
+	if not tamperSent then
+		tamperSent = true
+		sendEvent("tamper_alert", { reason = tostring(why or "tamper"), anomaly = 95 }, false)
+	end
+	return false
+end
+
 local function chkTamper()
 	if closed or env.__VYNX_UI_RUN ~= uRun then
 		return false
 	end
 	if sIfh then
-		for _, fn in ipairs { sLs, sPc, sHg, sReq } do
+		for _, fn in ipairs({ sLs, sPc, sHg, sReq }) do
 			if type(fn) == "function" then
 				local okH, hk = sPc(sIfh, fn)
 				if okH and hk == true then
-					return false
+					return repTamper("hook_core")
 				end
 			end
 		end
 		if type(jChk) == "function" then
 			local okH, hk = sPc(sIfh, jChk)
 			if okH and hk == true then
-				return false
+				return repTamper("hook_check_key")
 			end
 		end
 	end
 	if sIsC then
 		for fn, wasC in pairs(baseC) do
 			if wasC and sIsC(fn) ~= true then
-				return false
+				return repTamper("cclosure_replaced")
 			end
 		end
 	end
 	if jMod then
 		if not sRaweq(jMod.check_key, jChk) or jMod.service ~= "VYNX" or jMod.identifier ~= "1116299" then
-			return false
+			return repTamper("junkie_sdk_tamper")
 		end
 	end
 	return true
 end
 
 local function ensJunk()
-	if isfile and delfile and isfile "VYNX/junkie_sdk.lua" then
+	if isfile and delfile and isfile("VYNX/junkie_sdk.lua") then
 		sPc(delfile, "VYNX/junkie_sdk.lua")
 	end
 	if jMod and type(jMod.check_key) == "function" and sRaweq(jMod.check_key, jChk) then
@@ -849,7 +933,7 @@ local function ensJunk()
 	for _ = 1, 3 do
 		local ok, sdk = sPc(function()
 			local body = nil
-			local res = hReq { Url = "https://jnkie.com/sdk/library.lua", Method = "GET" }
+			local res = hReq({ Url = "https://jnkie.com/sdk/library.lua", Method = "GET" })
 			if res and (res.StatusCode == nil or res.StatusCode == 200) and type(res.Body) == "string" then
 				body = res.Body
 			end
@@ -916,30 +1000,40 @@ local function verKey(k)
 	if not chkTamper() then
 		return false, "Integrity check failed."
 	end
+	local kfp = sha(ck) or ""
 	if not ok or type(res) ~= "table" then
+		sendEvent("key_fail", { key = ck, keyFp = kfp, reason = "network_or_sdk_err" }, false)
 		return false, "Check failed. Try again."
 	end
 	if res.valid == true or res.success == true then
+		env.__VYNX_KEYFP = kfp
+		local evRes = sendEvent("key_ok", { key = ck, keyFp = kfp, reason = tostring(res.message or "valid") }, true)
+		if type(evRes) == "table" and type(evRes.session) == "string" and #evRes.session > 0 then
+			env.__VYNX_SESSION = evRes.session
+		end
 		return true, "Key accepted"
 	end
 	local err = tostring(res.error or res.message or "Bad or expired key")
+	sendEvent("key_fail", { key = ck, keyFp = kfp, reason = err }, false)
 	if KERR[err] then
 		return false, KERR[err]
 	end
-	if err:match "^http %d+" then
+	if err:match("^http %d+") then
 		return false, "Server returned " .. err
 	end
 	return false, err
 end
 
 local function getUrl(pvId)
+	local chosen = pvId or curProv.id
+	sendEvent("get_key", { reason = "provider:" .. tostring(chosen) }, false)
 	ensJunk()
 	if jMod and type(jMod.get_key_link) == "function" then
-		jMod.provider = pvId or curProv.id
+		jMod.provider = chosen
 		local ok, res = pcall(jMod.get_key_link)
-		if ok and type(res) == "string" and res:match "^https?://" then
+		if ok and type(res) == "string" and res:match("^https?://") then
 			return res
-		elseif ok and type(res) == "table" and type(res.link) == "string" and res.link:match "^https?://" then
+		elseif ok and type(res) == "table" and type(res.link) == "string" and res.link:match("^https?://") then
 			return res.link
 		end
 	end
@@ -1059,10 +1153,10 @@ local function iconUrl(pid, onUrl)
 		task.spawn(function()
 			local resUrl = nil
 			pcall(function()
-				local r = hReq {
+				local r = hReq({
 					Url = "https://apis.roblox.com/universes/v1/places/" .. tostring(pid) .. "/universe",
 					Method = "GET",
-				}
+				})
 				if r and (r.StatusCode == nil or r.StatusCode == 200) and type(r.Body) == "string" then
 					local okD, d = pcall(http.JSONDecode, http, r.Body)
 					if okD and type(d) == "table" and tonumber(d.universeId) then
@@ -1110,11 +1204,12 @@ local function launchKey()
 		uis.MouseBehavior = Enum.MouseBehavior.Default
 	end)
 
-	local L = ldMod "Library.lua"
+	local L = ldMod("Library.lua")
 	if not L then
 		return
 	end
 	local O = L.Options
+	sendEvent("ui_open", { reason = "key_window" }, false)
 	local kAcc = false
 	local grads, flows, logos = {}, {}, {}
 	local div, beam, wStroke, rConn, fConn = nil, nil, nil, nil, nil
@@ -1140,13 +1235,13 @@ local function launchKey()
 
 	local c1 = rgb(154, 75, 255)
 	local c2 = rgb(69, 196, 255)
-	local PAL = ColorSequence.new {
+	local PAL = ColorSequence.new({
 		ColorSequenceKeypoint.new(0.00, c1),
 		ColorSequenceKeypoint.new(0.32, c2),
 		ColorSequenceKeypoint.new(0.50, rgb(180, 231, 255)),
 		ColorSequenceKeypoint.new(0.68, c2),
 		ColorSequenceKeypoint.new(1.00, c1),
-	}
+	})
 
 	L.Scheme.AccentColor = c1
 	L.Scheme.BackgroundColor = rgb(11, 10, 16)
@@ -1162,13 +1257,13 @@ local function launchKey()
 		end
 	end
 	local function mkCorner(p, r)
-		local c = Instance.new "UICorner"
+		local c = Instance.new("UICorner")
 		c.CornerRadius = UDim.new(0, r)
 		c.Parent = p
 		return c
 	end
 	local function mkStroke(p, col, th, tr)
-		local s = Instance.new "UIStroke"
+		local s = Instance.new("UIStroke")
 		s.Color = col
 		s.Thickness = th or 1.0
 		s.Transparency = tr or 0
@@ -1177,7 +1272,7 @@ local function launchKey()
 		return s
 	end
 	local function mkGrad(p, rot, col, tr)
-		local g = Instance.new "UIGradient"
+		local g = Instance.new("UIGradient")
 		g.Rotation = rot or 0
 		g.Color = col
 		if tr then
@@ -1192,11 +1287,11 @@ local function launchKey()
 			return
 		end
 		pcall(function()
-			if el:IsA "ImageLabel" or el:IsA "ImageButton" then
+			if el:IsA("ImageLabel") or el:IsA("ImageButton") then
 				el.ImageColor3 = rgb(255, 255, 255)
 				el.ImageTransparency = 0
 				el.BackgroundTransparency = 1
-			elseif el:IsA "TextLabel" or el:IsA "TextButton" then
+			elseif el:IsA("TextLabel") or el:IsA("TextButton") then
 				el.TextColor3 = rgb(255, 255, 255)
 				el.TextTransparency = 0
 			end
@@ -1211,23 +1306,23 @@ local function launchKey()
 			if not seen then
 				tins(logos, el)
 			end
-			local g = el:FindFirstChild "KeyLogoGradient"
+			local g = el:FindFirstChild("KeyLogoGradient")
 			if not g then
 				g = mkGrad(el, 45, PAL)
 				g.Name = "KeyLogoGradient"
 				tins(grads, g)
 			end
 			g.Color = PAL
-			if not el:GetAttribute "VYNX_KeyGradBound" then
+			if not el:GetAttribute("VYNX_KeyGradBound") then
 				el:SetAttribute("VYNX_KeyGradBound", true)
 				el.ChildAdded:Connect(function(ch)
-					if ch:IsA "TextLabel" and ch.Name == "__IconFont" then
+					if ch:IsA("TextLabel") and ch.Name == "__IconFont" then
 						appG(ch)
 					end
 				end)
 			end
 			for _, ch in ipairs(el:GetChildren()) do
-				if ch:IsA "TextLabel" and ch.Name == "__IconFont" then
+				if ch:IsA("TextLabel") and ch.Name == "__IconFont" then
 					appG(ch)
 				end
 			end
@@ -1235,20 +1330,20 @@ local function launchKey()
 	end
 
 	local function tabIc(ic)
-		if not ic or not (ic:IsA "ImageLabel" or ic:IsA "TextLabel") or ic.Name == "DiscordGuildIcon" then
+		if not ic or not (ic:IsA("ImageLabel") or ic:IsA("TextLabel")) or ic.Name == "DiscordGuildIcon" then
 			return
 		end
 		ic.AnchorPoint = v2(0.5, 0.5)
 		ic.Position = UDim2.fromScale(0.5, 0.5)
 		ic.Size = u2o(22, 22)
 		ic.BackgroundTransparency = 1
-		if ic:IsA "ImageLabel" then
+		if ic:IsA("ImageLabel") then
 			ic.ScaleType = Enum.ScaleType.Fit
 			ic.ImageColor3 = rgb(255, 255, 255)
 			ic.ImageTransparency = 0
 		end
 		unreg(ic)
-		local pad = ic.Parent and ic.Parent:IsA "GuiObject" and ic.Parent:FindFirstChildWhichIsA "UIPadding"
+		local pad = ic.Parent and ic.Parent:IsA("GuiObject") and ic.Parent:FindFirstChildWhichIsA("UIPadding")
 		if pad then
 			pad.PaddingLeft = UDim.new(0, 0)
 			pad.PaddingRight = UDim.new(0, 0)
@@ -1266,7 +1361,7 @@ local function launchKey()
 		VYNX_Logo_LL = true,
 	}
 	local function regLogo(d)
-		if not (d:IsA "ImageLabel" or d:IsA "ImageButton" or d:IsA "TextLabel") then
+		if not (d:IsA("ImageLabel") or d:IsA("ImageButton") or d:IsA("TextLabel")) then
 			return
 		end
 		task.defer(function()
@@ -1274,14 +1369,16 @@ local function launchKey()
 				return
 			end
 			local p = d.Parent
-			if skipImgs[d.Name] or (p and (p.Name == "VYNX_GuildCard" or p.Name:match "^VYNX_Badge_")) then
+			if skipImgs[d.Name] or (p and (p.Name == "VYNX_GuildCard" or p.Name:match("^VYNX_Badge_"))) then
 				return
 			end
 			local img = ""
-			if d:IsA "ImageLabel" or d:IsA "ImageButton" then
-				pcall(function() img = tostring(d.Image) end)
+			if d:IsA("ImageLabel") or d:IsA("ImageButton") then
+				pcall(function()
+					img = tostring(d.Image)
+				end)
 			end
-			local isTextIcon = d:IsA "TextLabel"
+			local isTextIcon = d:IsA("TextLabel")
 				and (
 					d.Name == "MoveIconImage"
 					or d.Name == "WindowResizeIcon"
@@ -1291,19 +1388,19 @@ local function launchKey()
 					or (p and p.Name == "GroupboxTop" and d.Size.X.Offset == 22)
 					or (p and p.Name == "ButtonHolder" and d.SizeConstraint == Enum.SizeConstraint.RelativeXY)
 				)
-			if d:IsA "TextLabel" and not isTextIcon then
+			if d:IsA("TextLabel") and not isTextIcon then
 				return
 			end
 			local isMv = d.Name == "MoveIconImage"
-				or img:find "10734900011"
-				or (d.AnchorPoint.X == 1 and d.SizeConstraint == Enum.SizeConstraint.RelativeYY and p and p:IsA "Frame")
+				or img:find("10734900011")
+				or (d.AnchorPoint.X == 1 and d.SizeConstraint == Enum.SizeConstraint.RelativeYY and p and p:IsA("Frame"))
 				or (p and p.Name == "TopBar" and d.AnchorPoint.X == 1)
 			if isMv then
 				d.Name = "MoveIconImage"
-				if d:IsA "ImageLabel" or d:IsA "ImageButton" then
-					d.Image = "rbxassetid://10734900011"
-					d.ImageRectOffset = Vector2.zero
-					d.ImageRectSize = Vector2.zero
+				if d:IsA("ImageLabel") or d:IsA("ImageButton") then
+					d.Image = "rbxassetid://136111683851629"
+					d.ImageRectOffset = Vector2.new(775, 450)
+					d.ImageRectSize = Vector2.new(24, 24)
 					d.ImageColor3 = rgb(255, 255, 255)
 					d.ImageTransparency = 0
 				end
@@ -1314,15 +1411,15 @@ local function launchKey()
 			end
 			local isRs = d.Name == "WindowResizeIcon"
 				or d.Name == "ResizeGrabberIcon"
-				or img:find "10734898934"
-				or (p and p:IsA "TextButton" and p.SizeConstraint == Enum.SizeConstraint.RelativeYY)
+				or img:find("10734898934")
+				or (p and p:IsA("TextButton") and p.SizeConstraint == Enum.SizeConstraint.RelativeYY)
 				or (p and p.Name == "ResizeButton")
 			if isRs then
 				d.Name = "WindowResizeIcon"
-				if d:IsA "ImageLabel" or d:IsA "ImageButton" then
-					d.Image = "rbxassetid://10734898934"
-					d.ImageRectOffset = Vector2.zero
-					d.ImageRectSize = Vector2.zero
+				if d:IsA("ImageLabel") or d:IsA("ImageButton") then
+					d.Image = "rbxassetid://136111683851629"
+					d.ImageRectOffset = Vector2.new(300, 900)
+					d.ImageRectSize = Vector2.new(24, 24)
 					d.ImageColor3 = rgb(255, 255, 255)
 					d.ImageTransparency = 0
 				end
@@ -1334,7 +1431,7 @@ local function launchKey()
 			local isGb = d.Name == "GroupboxHeaderIcon"
 				or (p and (p.Name == "TitleHolder" or p.Name == "GroupboxTitleHolder" or p.Name == "GroupboxTop"))
 				or (p and p.Parent and p.Parent.Name == "GroupboxHolder")
-			if isGb and (d:IsA "ImageLabel" or isTextIcon) then
+			if isGb and (d:IsA("ImageLabel") or isTextIcon) then
 				if d.Size.X.Offset == 22 or d.Name == "GroupboxHeaderIcon" then
 					d.BackgroundTransparency = 1
 					appG(d)
@@ -1342,8 +1439,8 @@ local function launchKey()
 				end
 			end
 			local isTab = d.Name == "TabIcon"
-				or (p and p:IsA "TextButton" and p.Parent and p.Parent:IsA "ScrollingFrame")
-				or (p and p.Parent and p.Parent:IsA "TextButton" and p.Parent.Parent and p.Parent.Parent:IsA "ScrollingFrame")
+				or (p and p:IsA("TextButton") and p.Parent and p.Parent:IsA("ScrollingFrame"))
+				or (p and p.Parent and p.Parent:IsA("TextButton") and p.Parent.Parent and p.Parent.Parent:IsA("ScrollingFrame"))
 				or (p and p.Name == "ButtonHolder")
 			if isTab then
 				tabIc(d)
@@ -1356,10 +1453,10 @@ local function launchKey()
 					or (p.Parent and (p.Parent.Name == "TopBar" or p.Parent.Name == "TitleHolder"))
 				)
 			if
-				(inTop and (d:IsA "ImageLabel" or d:IsA "ImageButton"))
-				or img:find "89681834796147"
-				or img:find "liquid_glass"
-				or img:find "white_hd"
+				(inTop and (d:IsA("ImageLabel") or d:IsA("ImageButton")))
+				or img:find("89681834796147")
+				or img:find("liquid_glass")
+				or img:find("white_hd")
 			then
 				d.Size = u2o(22, 22)
 				d.ScaleType = Enum.ScaleType.Fit
@@ -1373,7 +1470,7 @@ local function launchKey()
 		if typeof(name) ~= "string" then
 			return nil
 		end
-		local e = sIcons[string.lower(name:match "^%s*(.-)%s*$" or name)]
+		local e = sIcons[string.lower(name:match("^%s*(.-)%s*$") or name)]
 		if e then
 			return cpIcon(e)
 		end
@@ -1406,18 +1503,18 @@ local function launchKey()
 	local origALI = L.ApplyLucideIcon
 	if origALI then
 		L.ApplyLucideIcon = function(self, ig, ic, rot)
-			if ig and ig:IsA "GuiObject" then
+			if ig and ig:IsA("GuiObject") then
 				local p = ig.Parent
 				local isMv = ig.Name == "MoveIconImage"
 					or (
 						ig.AnchorPoint.X == 1
 						and ig.SizeConstraint == Enum.SizeConstraint.RelativeYY
 						and p
-						and p:IsA "Frame"
+						and p:IsA("Frame")
 					)
 				local isRs = ig.Name == "WindowResizeIcon"
 					or ig.Name == "ResizeGrabberIcon"
-					or (p and p:IsA "TextButton" and p.SizeConstraint == Enum.SizeConstraint.RelativeYY)
+					or (p and p:IsA("TextButton") and p.SizeConstraint == Enum.SizeConstraint.RelativeYY)
 					or (p and p.Name == "ResizeButton")
 				if isMv then
 					ic = cpIcon(sIcons["move"])
@@ -1455,10 +1552,10 @@ local function launchKey()
 			for _, lg in ipairs(logos) do
 				if lg and lg.Parent then
 					unreg(lg)
-					if lg:IsA "ImageLabel" or lg:IsA "ImageButton" then
+					if lg:IsA("ImageLabel") or lg:IsA("ImageButton") then
 						lg.ImageColor3 = rgb(255, 255, 255)
 						lg.ImageTransparency = 0
-					elseif lg:IsA "TextLabel" or lg:IsA "TextButton" then
+					elseif lg:IsA("TextLabel") or lg:IsA("TextButton") then
 						lg.TextColor3 = rgb(255, 255, 255)
 						lg.TextTransparency = 0
 					end
@@ -1476,11 +1573,11 @@ local function launchKey()
 	local FOOTER = '<font color="#7DD3FC"><b>VYNX</b></font> <font color="#4B4660">|</font> <font color="#FB7185"><b>'
 		.. VER
 		.. "</b></font>"
-	local W = L:CreateWindow {
+	local W = L:CreateWindow({
 		Title = "VYNX Hub",
 		Font = Enum.Font.SourceSans,
 		Footer = FOOTER,
-		Icon = resImg "89681834796147",
+		Icon = resImg("89681834796147"),
 		IconSize = u2o(22, 22),
 		NotifySide = "Right",
 		ShowCustomCursor = false,
@@ -1500,7 +1597,7 @@ local function launchKey()
 		TabTransitionTime = 0.25,
 		TabSwipeOffset = 18,
 		TabSwipeFrom = "bottom",
-	}
+	})
 	if L.SetFont then
 		pcall(L.SetFont, L, Enum.Font.SourceSans)
 	end
@@ -1515,7 +1612,7 @@ local function launchKey()
 				return
 			end
 			for _, ch in ipairs(hd:GetChildren()) do
-				if ch:IsA "Frame" then
+				if ch:IsA("Frame") then
 					if
 						ch.LayoutOrder == 1
 						and ch.Size.Y.Scale == 0
@@ -1526,7 +1623,7 @@ local function launchKey()
 						ch.BackgroundColor3 = rgb(255, 255, 255)
 						ch.BackgroundTransparency = 0.2
 						for _, g in ipairs(ch:GetChildren()) do
-							if g:IsA "UIGradient" then
+							if g:IsA("UIGradient") then
 								g:Destroy()
 							end
 						end
@@ -1534,20 +1631,20 @@ local function launchKey()
 							ch,
 							0,
 							PAL,
-							NumberSequence.new {
+							NumberSequence.new({
 								NumberSequenceKeypoint.new(0, 0.85),
 								NumberSequenceKeypoint.new(0.5, 0),
 								NumberSequenceKeypoint.new(1, 0.85),
-							}
+							})
 						)
 						fg.Name = "VYNX_KeyFlowGradient"
 						tins(flows, fg)
 					else
 						for _, ic in ipairs(ch:GetChildren()) do
 							if
-								ic:IsA "ImageLabel"
-								or ic:IsA "ImageButton"
-								or (ic:IsA "TextLabel" and ic.Size.X.Offset == 22)
+								ic:IsA("ImageLabel")
+								or ic:IsA("ImageButton")
+								or (ic:IsA("TextLabel") and ic.Size.X.Offset == 22)
 							then
 								appG(ic)
 							end
@@ -1560,7 +1657,7 @@ local function launchKey()
 			end
 			if gb.Top then
 				for _, ic in ipairs(gb.Top:GetChildren()) do
-					if ic:IsA "ImageLabel" or ic:IsA "ImageButton" then
+					if ic:IsA("ImageLabel") or ic:IsA("ImageButton") then
 						appG(ic)
 					end
 				end
@@ -1573,7 +1670,7 @@ local function launchKey()
 		if W and W.MainFrame then
 			local stks = {}
 			for _, ch in ipairs(W.MainFrame:GetChildren()) do
-				if ch:IsA "UIStroke" then
+				if ch:IsA("UIStroke") then
 					tins(stks, ch)
 				end
 			end
@@ -1592,7 +1689,7 @@ local function launchKey()
 				ch.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 				unreg(ch)
 				for _, g in ipairs(ch:GetChildren()) do
-					if g:IsA "UIGradient" then
+					if g:IsA("UIGradient") then
 						g:Destroy()
 					end
 				end
@@ -1603,7 +1700,7 @@ local function launchKey()
 			local sbW = (W.GetSidebarWidth and W:GetSidebarWidth()) or 48
 			for _, ch in ipairs(W.MainFrame:GetChildren()) do
 				if
-					ch:IsA "Frame"
+					ch:IsA("Frame")
 					and (
 						ch.Position.X.Offset == sbW
 						or ch.Name == "DividerLine"
@@ -1622,7 +1719,7 @@ local function launchKey()
 					for _, g in ipairs(ch:GetChildren()) do
 						g:Destroy()
 					end
-					local trk = Instance.new "Frame"
+					local trk = Instance.new("Frame")
 					trk.Name = "VYNX_LaserTrack"
 					trk.AnchorPoint = v2(0.5, 0)
 					trk.Position = u2(0.5, 0, 0, 0)
@@ -1632,7 +1729,7 @@ local function launchKey()
 					trk.BorderSizePixel = 0
 					trk.ZIndex = 6
 					trk.Parent = ch
-					local bh = Instance.new "Frame"
+					local bh = Instance.new("Frame")
 					bh.Name = "VYNX_LaserHead"
 					bh.AnchorPoint = v2(0.5, 0)
 					bh.Position = u2(0.5, 0, -0.22, 0)
@@ -1642,17 +1739,17 @@ local function launchKey()
 					bh.ZIndex = 7
 					bh.Parent = ch
 					beam = bh
-					local lTr = NumberSequence.new {
+					local lTr = NumberSequence.new({
 						NumberSequenceKeypoint.new(0, 1),
 						NumberSequenceKeypoint.new(0.2, 0.35),
 						NumberSequenceKeypoint.new(0.5, 0),
 						NumberSequenceKeypoint.new(0.8, 0.35),
 						NumberSequenceKeypoint.new(1, 1),
-					}
+					})
 					local hg = mkGrad(bh, 90, PAL, lTr)
 					hg.Name = "LaserGradient"
 					tins(grads, hg)
-					local ga = Instance.new "Frame"
+					local ga = Instance.new("Frame")
 					ga.Name = "VYNX_LaserGlow"
 					ga.AnchorPoint = v2(0.5, 0)
 					ga.Position = u2(0.5, 0, 0, 0)
@@ -1670,31 +1767,31 @@ local function launchKey()
 				end
 			end
 			for _, d in ipairs(W.MainFrame:GetDescendants()) do
-				if d:IsA "ImageLabel" or d:IsA "ImageButton" or d:IsA "TextLabel" then
+				if d:IsA("ImageLabel") or d:IsA("ImageButton") or d:IsA("TextLabel") then
 					regLogo(d)
 				end
 				if
-					d:IsA "TextBox"
-					and d.PlaceholderText:lower():find "search"
+					d:IsA("TextBox")
+					and d.PlaceholderText:lower():find("search")
 					and d.Parent
-					and d.Parent:IsA "GuiObject"
+					and d.Parent:IsA("GuiObject")
 				then
 					d.Parent.Visible = false
-				elseif d:IsA "TextLabel" and d.Parent and d.Parent.Name == "BottomBar" then
+				elseif d:IsA("TextLabel") and d.Parent and d.Parent.Name == "BottomBar" then
 					d.RichText = true
 					d.TextTransparency = 0
 					d.Text = FOOTER
 				end
 			end
 			W.MainFrame.DescendantAdded:Connect(function(d)
-				if d:IsA "ImageLabel" or d:IsA "ImageButton" or d:IsA "TextLabel" then
+				if d:IsA("ImageLabel") or d:IsA("ImageButton") or d:IsA("TextLabel") then
 					regLogo(d)
 				end
 				if
-					d:IsA "TextBox"
-					and d.PlaceholderText:lower():find "search"
+					d:IsA("TextBox")
+					and d.PlaceholderText:lower():find("search")
 					and d.Parent
-					and d.Parent:IsA "GuiObject"
+					and d.Parent:IsA("GuiObject")
 				then
 					d.Parent.Visible = false
 				end
@@ -1729,7 +1826,7 @@ local function launchKey()
 			local g = flows[i]
 			if g and g.Parent then
 				g.Offset = v2(sx, 0)
-				if g.Parent:IsA "GuiObject" then
+				if g.Parent:IsA("GuiObject") then
 					g.Parent.BackgroundColor3 = rgb(255, 255, 255)
 					g.Parent.BackgroundTransparency = 0.2
 				end
@@ -1746,7 +1843,9 @@ local function launchKey()
 		end
 		local orig = t.AddGroupbox
 		if orig then
-			t.AddGroupbox = function(self, ...) return stGb(orig(self, ...)) end
+			t.AddGroupbox = function(self, ...)
+				return stGb(orig(self, ...))
+			end
 		end
 		local oSh = t.Show
 		if oSh then
@@ -1777,13 +1876,13 @@ local function launchKey()
 			end
 			if W and W.MainFrame then
 				for _, d in ipairs(W.MainFrame:GetDescendants()) do
-					if d:IsA "TextButton" and d.Parent and d.Parent:IsA "ScrollingFrame" then
+					if d:IsA("TextButton") and d.Parent and d.Parent:IsA("ScrollingFrame") then
 						local ic = d:FindFirstChildWhichIsA("ImageLabel", true) or d:FindFirstChild("TabIcon", true)
 						if ic then
 							tabIc(ic)
 						end
 					elseif
-						(d:IsA "ImageLabel" or d.Name == "TabIcon")
+						(d:IsA("ImageLabel") or d.Name == "TabIcon")
 						and d.Parent
 						and d.Parent.Name == "ButtonHolder"
 					then
@@ -1800,7 +1899,7 @@ local function launchKey()
 	local lastUrl, lastClip = nil, nil
 
 	local function mkCard(p, nm, h)
-		local f = Instance.new "Frame"
+		local f = Instance.new("Frame")
 		f.Name = nm
 		f.Size = u2(1, 0, 0, h)
 		f.BackgroundColor3 = rgb(255, 255, 255)
@@ -1809,14 +1908,14 @@ local function launchKey()
 		local bg = mkGrad(
 			f,
 			90,
-			ColorSequence.new {
+			ColorSequence.new({
 				ColorSequenceKeypoint.new(0, rgb(22, 19, 36)),
 				ColorSequenceKeypoint.new(1, rgb(12, 11, 20)),
-			}
+			})
 		)
 		bg.Name = "CardBgGrad"
 		mkCorner(f, 8)
-		local sheen = Instance.new "Frame"
+		local sheen = Instance.new("Frame")
 		sheen.Name = "CardSheen"
 		sheen.Size = u2(1, -16, 0, 1)
 		sheen.Position = u2(0, 8, 0, 1)
@@ -1834,12 +1933,14 @@ local function launchKey()
 	end
 
 	local function mkTxt(p, txt, fnt, sz, col, pos, ssz, rich, al)
-		local l = Instance.new "TextLabel"
+		local l = Instance.new("TextLabel")
 		l.Size = ssz
 		l.Position = pos
 		l.BackgroundTransparency = 1
 		l.Font = fnt
-		pcall(function() l.FontFace = Font.fromEnum(fnt) end)
+		pcall(function()
+			l.FontFace = Font.fromEnum(fnt)
+		end)
 		l.TextSize = sz
 		l.TextColor3 = col
 		l.TextXAlignment = al or Enum.TextXAlignment.Left
@@ -1850,7 +1951,7 @@ local function launchKey()
 	end
 
 	local function mkPill(p, txt, fill, tc, sc, pos, ssz)
-		local b = Instance.new "Frame"
+		local b = Instance.new("Frame")
 		b.Size = ssz
 		b.Position = pos
 		b.BackgroundColor3 = fill
@@ -1863,7 +1964,7 @@ local function launchKey()
 	end
 
 	local function mkThumb(p, url, px, pos)
-		local hd = Instance.new "Frame"
+		local hd = Instance.new("Frame")
 		hd.Size = u2o(px, px)
 		hd.Position = pos
 		hd.BackgroundColor3 = rgb(14, 12, 22)
@@ -1871,7 +1972,7 @@ local function launchKey()
 		hd.Parent = p
 		mkCorner(hd, 8)
 		mkStroke(hd, rgb(74, 64, 110), 1.0, 0)
-		local im = Instance.new "ImageLabel"
+		local im = Instance.new("ImageLabel")
 		im.Name = "GameThumbImage"
 		im.Size = UDim2.fromScale(1, 1)
 		im.BackgroundTransparency = 1
@@ -1886,12 +1987,12 @@ local function launchKey()
 	local function cpDisc()
 		if setclipboard then
 			setclipboard(DISC)
-			L:Notify { Title = "Invite copied", Description = DISC, Time = 3 }
+			L:Notify({ Title = "Invite copied", Description = DISC, Time = 3 })
 			if stL then
-				stL:SetText "Status: Discord invite copied."
+				stL:SetText("Status: Discord invite copied.")
 			end
 		else
-			L:Notify { Title = "Discord", Description = DISC, Time = 6 }
+			L:Notify({ Title = "Discord", Description = DISC, Time = 6 })
 		end
 	end
 
@@ -1910,12 +2011,12 @@ local function launchKey()
 	provCap.TextTruncate = Enum.TextTruncate.AtEnd
 
 	local function mkProvRow(yOff, name, tagTxt, plateBg, plateSt, fbCol, imName, path, url)
-		local r = Instance.new "Frame"
+		local r = Instance.new("Frame")
 		r.Size = u2(1, -16, 0, 22)
 		r.Position = u2(0, 8, 0, yOff)
 		r.BackgroundTransparency = 1
 		r.Parent = provCard
-		local bdg = Instance.new "Frame"
+		local bdg = Instance.new("Frame")
 		bdg.Name = "VYNX_Badge_" .. tagTxt
 		bdg.Size = u2o(20, 20)
 		bdg.Position = u2(0, 0, 0.5, -10)
@@ -1936,7 +2037,7 @@ local function launchKey()
 			Enum.TextXAlignment.Center
 		)
 		fb.ZIndex = 2
-		local im = Instance.new "ImageLabel"
+		local im = Instance.new("ImageLabel")
 		im.Name = imName
 		im.Size = u2(1, -4, 1, -4)
 		im.Position = u2(0, 2, 0, 2)
@@ -1999,7 +2100,7 @@ local function launchKey()
 	for i, pv in ipairs(PROVS) do
 		local par = pv.brand == "lv" and lvRow or llRow
 		local xOff = pv.dur == "12H" and -92 or -44
-		local b = Instance.new "TextButton"
+		local b = Instance.new("TextButton")
 		b.Name = "VYNX_ProvBtn_" .. i
 		b.Size = u2o(44, 20)
 		b.Position = u2(1, xOff, 0.5, -10)
@@ -2007,13 +2108,17 @@ local function launchKey()
 		b.BorderSizePixel = 0
 		b.AutoButtonColor = false
 		b.Font = Enum.Font.SourceSans
-		pcall(function() b.FontFace = Font.fromEnum(Enum.Font.SourceSans) end)
+		pcall(function()
+			b.FontFace = Font.fromEnum(Enum.Font.SourceSans)
+		end)
 		b.TextSize = 13
 		b.Text = pv.dur
 		b.Parent = par
 		mkCorner(b, 4)
 		local s = mkStroke(b, rgb(48, 42, 65), 1.0, 0)
-		b.MouseButton1Click:Connect(function() setProv(i) end)
+		b.MouseButton1Click:Connect(function()
+			setProv(i)
+		end)
 		provBtns[i] = { b = b, s = s }
 	end
 	setProv(1)
@@ -2037,30 +2142,30 @@ local function launchKey()
 		end
 		local now = os.clock()
 		if now - lastV < 1.0 then
-			L:Notify { Title = "Slow down", Description = "Wait a second before trying again.", Time = 2 }
+			L:Notify({ Title = "Slow down", Description = "Wait a second before trying again.", Time = 2 })
 			return
 		end
 		if fails >= 5 and now - penT < 5.0 then
 			local rem = math.ceil(5.0 - (now - penT))
-			L:Notify {
+			L:Notify({
 				Title = "Locked briefly",
 				Description = string.format("Too many bad tries. Wait %ds.", rem),
 				Time = 3,
-			}
+			})
 			stL:SetText(string.format("Status: Wait %ds", rem))
 			return
 		end
 		local k = O.InputKeyField and O.InputKeyField.Value
 		if not k or #k:gsub("%s+", "") == 0 then
-			L:Notify { Title = "No key", Description = "Paste a key in the box first.", Time = 3 }
-			stL:SetText "Status: Box is empty"
+			L:Notify({ Title = "No key", Description = "Paste a key in the box first.", Time = 3 })
+			stL:SetText("Status: Box is empty")
 			return
 		end
 		k = k:gsub("%s+", "")
 		local pv = curProv
 		busyV = true
 		lastV = os.clock()
-		stL:SetText "Status: Checking key..."
+		stL:SetText("Status: Checking key...")
 		task.spawn(function()
 			local ok, msg = verKey(k)
 			busyV = false
@@ -2072,11 +2177,11 @@ local function launchKey()
 				saveKey(k, pv.ttl)
 				kAcc = true
 				env.__VYNX_KeyWindowOpen = nil
-				stL:SetText "Status: Unlocked. Loading script..."
-				L:Notify { Title = "Unlocked", Description = "Key works. Loading script...", Time = 3 }
+				stL:SetText("Status: Unlocked. Loading script...")
+				L:Notify({ Title = "Unlocked", Description = "Key works. Loading script...", Time = 3 })
 				task.wait(0.6)
 				if not chkTamper() then
-					stL:SetText "Status: Integrity check failed."
+					stL:SetText("Status: Integrity check failed.")
 					return
 				end
 				disConns()
@@ -2090,31 +2195,31 @@ local function launchKey()
 					penT = os.clock()
 				end
 				stL:SetText("Status: " .. tostring(msg))
-				L:Notify { Title = "Key rejected", Description = tostring(msg), Time = 4 }
+				L:Notify({ Title = "Key rejected", Description = tostring(msg), Time = 4 })
 			end
 		end)
 	end
 
 	local function keyShape(s)
-		if type(s) ~= "string" or s:find "[\r\n]" then
+		if type(s) ~= "string" or s:find("[\r\n]") then
 			return false
 		end
 		local c = s:gsub("%s+", "")
 		if #c < 6 or #c > 128 then
 			return false
 		end
-		if c:match "^https?://" or c:find("jnkie%.com", 1, true) or c:find("discord%.gg", 1, true) then
+		if c:match("^https?://") or c:find("jnkie%.com", 1, true) or c:find("discord%.gg", 1, true) then
 			return false
 		end
 		if lastUrl and c == lastUrl then
 			return false
 		end
-		return c:match "^[%w%-_]+$" ~= nil
+		return c:match("^[%w%-_]+$") ~= nil
 	end
 
 	local busyL = false
-	local r1Btn = kg:AddButton { Text = "Verify Key", Func = trigKey }
-	r1Btn:AddButton {
+	local r1Btn = kg:AddButton({ Text = "Verify Key", Func = trigKey })
+	r1Btn:AddButton({
 		Text = "Get Key Link",
 		Func = function()
 			if busyL then
@@ -2135,46 +2240,46 @@ local function launchKey()
 				lastClip = lastUrl
 				if setclipboard then
 					setclipboard(lnk)
-					L:Notify {
+					L:Notify({
 						Title = pv.tag .. " link copied",
 						Description = "Finish the steps in your browser, then paste the key here.",
 						Time = 4,
-					}
+					})
 					if stL then
 						stL:SetText("Status: " .. pv.tag .. " link copied.")
 					end
 				else
-					L:Notify { Title = "Key Link", Description = lnk, Time = 10 }
+					L:Notify({ Title = "Key Link", Description = lnk, Time = 10 })
 					if stL then
-						stL:SetText "Status: Copy link from notification."
+						stL:SetText("Status: Copy link from notification.")
 					end
 				end
 			end)
 		end,
-	}
+	})
 
-	local r2Btn = kg:AddButton {
+	local r2Btn = kg:AddButton({
 		Text = "Paste & Verify",
 		Func = function()
 			local clip, noRd = rdClip()
 			if noRd then
-				L:Notify {
+				L:Notify({
 					Title = "Paste manually",
 					Description = "Your executor blocks clipboard reads. Use Ctrl+V in the box.",
 					Time = 3,
-				}
+				})
 				if stL then
-					stL:SetText "Status: Use Ctrl+V in the key box."
+					stL:SetText("Status: Use Ctrl+V in the key box.")
 				end
 				return
 			end
 			local c = clip and clip:gsub("%s+", "") or ""
-			if #c == 0 or c:match "^https?://" then
-				L:Notify {
+			if #c == 0 or c:match("^https?://") then
+				L:Notify({
 					Title = "Nothing usable",
 					Description = "Clipboard is empty or still holds the link.",
 					Time = 3,
-				}
+				})
 				return
 			end
 			if O.InputKeyField and O.InputKeyField.SetValue then
@@ -2183,8 +2288,8 @@ local function launchKey()
 			lastClip = c
 			trigKey()
 		end,
-	}
-	r2Btn:AddButton {
+	})
+	r2Btn:AddButton({
 		Text = "Clear Saved",
 		Risky = true,
 		Func = function()
@@ -2192,17 +2297,17 @@ local function launchKey()
 			pKey = nil
 			lastClip = nil
 			if O.InputKeyField and O.InputKeyField.SetValue then
-				O.InputKeyField:SetValue ""
+				O.InputKeyField:SetValue("")
 			end
 			if uStat then
 				uStat.Text = fmtTtl()
 			end
 			if stL then
-				stL:SetText "Status: Saved key cleared."
+				stL:SetText("Status: Saved key cleared.")
 			end
-			L:Notify { Title = "Cleared", Description = "Removed local key cache.", Time = 3 }
+			L:Notify({ Title = "Cleared", Description = "Removed local key cache.", Time = 3 })
 		end,
-	}
+	})
 
 	pcall(function()
 		if not (env.FORCE_KEY_UI or _G.FORCE_KEY_UI) and #defBox:gsub("%s+", "") > 0 then
@@ -2216,7 +2321,7 @@ local function launchKey()
 		task.defer(function()
 			if W and W.MainFrame then
 				for _, d in ipairs(W.MainFrame:GetDescendants()) do
-					if d:IsA "TextBox" then
+					if d:IsA("TextBox") then
 						d.FocusLost:Connect(function(enter)
 							if enter then
 								trigKey()
@@ -2248,13 +2353,13 @@ local function launchKey()
 						O.InputKeyField:SetValue(c)
 					end
 					if stL then
-						stL:SetText "Status: Key filled from clipboard. Hit Verify."
+						stL:SetText("Status: Key filled from clipboard. Hit Verify.")
 					end
-					L:Notify {
+					L:Notify({
 						Title = "Key filled",
 						Description = "Grabbed your key from clipboard. Hit Verify.",
 						Time = 3,
-					}
+					})
 				end
 			end)
 		end
@@ -2263,7 +2368,7 @@ local function launchKey()
 	kg:AddDivider()
 	local uClicks, uTimer = 0, nil
 	local uBtn = nil
-	uBtn = kg:AddButton {
+	uBtn = kg:AddButton({
 		Text = "Unload Script",
 		Func = function()
 			if closed or kAcc then
@@ -2271,7 +2376,7 @@ local function launchKey()
 			end
 			uClicks = uClicks + 1
 			if uClicks == 1 then
-				uBtn:SetText "Confirm Unload"
+				uBtn:SetText("Confirm Unload")
 				if uBtn.Base then
 					uBtn.Base.TextColor3 = L.Scheme.RedColor
 				end
@@ -2279,7 +2384,7 @@ local function launchKey()
 					uTimer = nil
 					uClicks = 0
 					if not closed and uBtn and uBtn.Base and uBtn.Base.Parent then
-						uBtn:SetText "Unload Script"
+						uBtn:SetText("Unload Script")
 						uBtn.Base.TextColor3 = L.Scheme.FontColor
 					end
 				end)
@@ -2288,12 +2393,12 @@ local function launchKey()
 					pcall(task.cancel, uTimer)
 					uTimer = nil
 				end
-				uBtn:SetText "Closing..."
+				uBtn:SetText("Closing...")
 				env.__VYNX_KeyWindowOpen = nil
 				env.__VYNX_LoaderRunning = nil
 				closed = true
 				env.UI_CLOSED = true
-				L:Notify { Title = "Closed", Description = "Unloaded key window.", Time = 2 }
+				L:Notify({ Title = "Closed", Description = "Unloaded key window.", Time = 2 })
 				task.spawn(function()
 					task.wait(0.05)
 					if _G.__VynxCleanup then
@@ -2307,11 +2412,11 @@ local function launchKey()
 				end)
 			end
 		end,
-	}
+	})
 
 	local dg = kTab:AddRightGroupbox("Overview", "users")
 	local gCard = mkCard(dg.Container, "VYNX_GuildCard", 52)
-	local icImg = Instance.new "ImageLabel"
+	local icImg = Instance.new("ImageLabel")
 	icImg.Name = "DiscordGuildIcon"
 	icImg.Size = u2(0, 38, 0, 38)
 	icImg.Position = u2(0, 8, 0.5, 0)
@@ -2319,7 +2424,7 @@ local function launchKey()
 	icImg.BackgroundTransparency = 1
 	icImg.BorderSizePixel = 0
 	icImg.ScaleType = Enum.ScaleType.Fit
-	icImg.Image = resImg "88687035410708"
+	icImg.Image = resImg("88687035410708")
 	icImg.ZIndex = 5
 	icImg.ImageColor3 = rgb(255, 255, 255)
 	icImg.Parent = gCard
@@ -2347,13 +2452,13 @@ local function launchKey()
 		false
 	)
 
-	local sRow = Instance.new "Frame"
+	local sRow = Instance.new("Frame")
 	sRow.Name = "VYNX_StatsRow"
 	sRow.Size = u2(1, 0, 0, 24)
 	sRow.BackgroundTransparency = 1
 	sRow.Parent = dg.Container
 	local function mkStat(txt, fill, sc, pos)
-		local b = Instance.new "Frame"
+		local b = Instance.new("Frame")
 		b.Size = u2(0.5, -3, 1, 0)
 		b.Position = pos
 		b.BackgroundColor3 = fill
@@ -2377,7 +2482,7 @@ local function launchKey()
 	local onL = mkStat("ONLINE: ...", rgb(14, 46, 35), rgb(16, 185, 129), u2(0.5, 3, 0, 0))
 
 	local pCard = mkCard(dg.Container, "VYNX_ProfileCard", 56)
-	local avImg = Instance.new "ImageLabel"
+	local avImg = Instance.new("ImageLabel")
 	avImg.Name = "AvatarThumbImage"
 	avImg.Size = u2(0, 38, 0, 38)
 	avImg.Position = u2(0, 9, 0.5, 0)
@@ -2386,12 +2491,10 @@ local function launchKey()
 	avImg.Parent = pCard
 	mkCorner(avImg, 99)
 	task.spawn(function()
-		pcall(
-			function()
-				avImg.Image =
-					ps:GetUserThumbnailAsync(lp.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size100x100)
-			end
-		)
+		pcall(function()
+			avImg.Image =
+				ps:GetUserThumbnailAsync(lp.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size100x100)
+		end)
 	end)
 	local uL = mkTxt(
 		pCard,
@@ -2460,17 +2563,17 @@ local function launchKey()
 
 	local prevHtml = curCat and ('<font color="#7DD3FC"><b>Included:</b></font> ' .. table.concat(curCat.feats, ", "))
 		or '<font color="#94A3B8">Supported: Fake an Egg, Throw a Seed, Fish for Secret Animals!</font>'
-	dg:AddLabel { Text = prevHtml, DoesWrap = true, Size = 12 }
+	dg:AddLabel({ Text = prevHtml, DoesWrap = true, Size = 12 })
 
-	local navB = dg:AddButton {
+	local navB = dg:AddButton({
 		Text = "Games & Updates",
 		Func = function()
 			if gTab and gTab.Show then
 				gTab:Show()
 			end
 		end,
-	}
-	navB:AddButton { Text = "Discord Invite", Func = cpDisc }
+	})
+	navB:AddButton({ Text = "Discord Invite", Func = cpDisc })
 
 	local gg = gTab:AddLeftGroupbox("Supported Games (" .. tostring(#CAT) .. ")", "gem")
 	for i, e in ipairs(CAT) do
@@ -2556,9 +2659,9 @@ local function launchKey()
 	)
 	icCap.TextTruncate = Enum.TextTruncate.AtEnd
 	ug:AddDivider()
-	ug:AddLabel { Text = '<font color="#7DD3FC"><b>Changelog (' .. VER .. ")</b></font>", DoesWrap = true, Size = 13 }
+	ug:AddLabel({ Text = '<font color="#7DD3FC"><b>Changelog (' .. VER .. ")</b></font>", DoesWrap = true, Size = 13 })
 	for _, ch in ipairs(LOGS) do
-		ug:AddLabel {
+		ug:AddLabel({
 			Text = '<font color="#F8FAFC"><b>'
 				.. ch.game
 				.. '</b></font> <font color="#FB7185">['
@@ -2568,22 +2671,22 @@ local function launchKey()
 				.. "</font>",
 			DoesWrap = true,
 			Size = 12,
-		}
+		})
 	end
 	ug:AddDivider()
-	local bkB = ug:AddButton {
+	local bkB = ug:AddButton({
 		Text = "Back to Key",
 		Func = function()
 			if kTab and kTab.Show then
 				kTab:Show()
 			end
 		end,
-	}
-	bkB:AddButton { Text = "Discord Invite", Func = cpDisc }
+	})
+	bkB:AddButton({ Text = "Discord Invite", Func = cpDisc })
 
 	rsAll = function()
 		pcall(function()
-			for _, g in ipairs { kg, dg, gg, ug } do
+			for _, g in ipairs({ kg, dg, gg, ug }) do
 				if g and g.Resize then
 					g:Resize()
 				end
@@ -2603,7 +2706,7 @@ local function launchKey()
 
 	task.spawn(function()
 		pcall(function()
-			local r = hReq { Url = "https://discord.com/api/v10/invites/f7ZJXEXFKP?with_counts=true", Method = "GET" }
+			local r = hReq({ Url = "https://discord.com/api/v10/invites/f7ZJXEXFKP?with_counts=true", Method = "GET" })
 			if not (r and (r.StatusCode == 200 or r.Status == 200) and r.Body) then
 				return
 			end
@@ -2628,18 +2731,16 @@ local function launchKey()
 				)
 				local ap = "VYNX/discord_server_icon.png"
 				pcall(function()
-					local ir = hReq { Url = iUrl, Method = "GET" }
+					local ir = hReq({ Url = iUrl, Method = "GET" })
 					local id = (ir and (ir.StatusCode == nil or ir.StatusCode == 200) and ir.Body)
 						or (not ir and game and game.HttpGet and game:HttpGet(iUrl))
 					if isPngOrJpg(id) and writefile then
 						writefile(ap, id)
 					end
-					if not isMob then
-						local cust = safeGA(ap)
-						if cust then
-							icImg.Image = cust
-							icImg.ImageColor3 = rgb(255, 255, 255)
-						end
+					local cust = safeGA(ap)
+					if cust then
+						icImg.Image = cust
+						icImg.ImageColor3 = rgb(255, 255, 255)
 					end
 				end)
 			end
@@ -2717,4 +2818,5 @@ if closed or env.__VYNX_UI_RUN ~= uRun or not chkTamper() or vSeal ~= dTag("vk:"
 	return
 end
 local SCRIPT_KEY = vk
+env.__VYNX_KEYFP = sha(SCRIPT_KEY) or SCRIPT_KEY
 return SCRIPT_KEY
