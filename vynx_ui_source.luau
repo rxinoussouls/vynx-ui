@@ -590,7 +590,6 @@ local function resImg(id)
 		return cached
 	end
 	local lmap = {
-		["89681834796147"] = "VYNX/vynx_emblem_white_hd.png",
 		["88687035410708"] = "VYNX/discord_server_icon.png",
 	}
 	local lpth = lmap[sid]
@@ -1231,12 +1230,15 @@ local function launchKey()
 
 	local c1 = rgb(154, 75, 255)
 	local c2 = rgb(69, 196, 255)
+	local c1L = c1:Lerp(rgb(255, 255, 255), 0.25)
+	local c2L = c2:Lerp(rgb(255, 255, 255), 0.45)
 	local PAL = ColorSequence.new {
-		ColorSequenceKeypoint.new(0.00, c1),
-		ColorSequenceKeypoint.new(0.32, c2),
-		ColorSequenceKeypoint.new(0.50, rgb(180, 231, 255)),
-		ColorSequenceKeypoint.new(0.68, c2),
-		ColorSequenceKeypoint.new(1.00, c1),
+		ColorSequenceKeypoint.new(0.00, c1L),
+		ColorSequenceKeypoint.new(0.28, c2L),
+		ColorSequenceKeypoint.new(0.45, rgb(255, 255, 255)),
+		ColorSequenceKeypoint.new(0.55, rgb(255, 255, 255)),
+		ColorSequenceKeypoint.new(0.72, c2L),
+		ColorSequenceKeypoint.new(1.00, c1L),
 	}
 
 	L.Scheme.AccentColor = c1
