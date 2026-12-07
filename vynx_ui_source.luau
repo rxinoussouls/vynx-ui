@@ -27,34 +27,16 @@ local PROVS = {
 	{
 		id = "VYNX 12 HS",
 		brand = "lv",
-		dur = "12H",
-		tag = "Linkvertise 12H",
+		tag = "Linkvertise",
 		ttl = 43200,
-		info = "Linkvertise · 12H key · 1 step · 1 HWID",
-	},
-	{
-		id = "VYNX 24 HS",
-		brand = "lv",
-		dur = "24H",
-		tag = "Linkvertise 24H",
-		ttl = 86400,
-		info = "Linkvertise · 24H key · 2 steps · 1 HWID",
+		info = "Get key: Linkvertise / LootLabs · Active: Linkvertise · 1 HWID",
 	},
 	{
 		id = "VYNX 12 HS LLS",
 		brand = "ll",
-		dur = "12H",
-		tag = "LootLabs 12H",
+		tag = "LootLabs",
 		ttl = 43200,
-		info = "LootLabs · 12H key · 1 step · 1 HWID",
-	},
-	{
-		id = "VYNX 24 HS LLS",
-		brand = "ll",
-		dur = "24H",
-		tag = "LootLabs 24H",
-		ttl = 86400,
-		info = "LootLabs · 24H key · 2 steps · 1 HWID",
+		info = "Get key: Linkvertise / LootLabs · Active: LootLabs · 1 HWID",
 	},
 }
 
@@ -89,18 +71,10 @@ end)
 
 local pKey = type(env.SCRIPT_KEY) == "string" and env.SCRIPT_KEY or nil
 env.SCRIPT_KEY = nil
+env.__VYNX_GUARD = nil
 if _G and _G ~= env then
 	_G.SCRIPT_KEY = nil
 end
-task.defer(function()
-	pcall(function()
-		env.__VYNX_GUARD = nil
-		env.SCRIPT_KEY = nil
-		if _G and _G ~= env then
-			_G.SCRIPT_KEY = nil
-		end
-	end)
-end)
 
 if env.ConfigManager then
 	pcall(function()
@@ -291,14 +265,27 @@ local function shaRaw(msg)
 		0xc67178f2,
 	}
 	local H = { 0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19 }
+	msg = tostring(msg or "")
 	local len = #msg
-	local pad = msg .. string.char(128) .. string.rep(string.char(0), (56 - (len + 1) % 64) % 64)
-	local bits = len * 8
-	pad = pad .. string.pack(">I8", bits)
+	local function u32(n)
+		return string.char(
+			b32.band(b32.rshift(n, 24), 255),
+			b32.band(b32.rshift(n, 16), 255),
+			b32.band(b32.rshift(n, 8), 255),
+			b32.band(n, 255)
+		)
+	end
+	local pad = msg
+		.. string.char(128)
+		.. string.rep(string.char(0), (56 - (len + 1) % 64) % 64)
+		.. u32(math.floor(len / 536870912))
+		.. u32((len * 8) % 4294967296)
 	local w = {}
 	for i = 1, #pad, 64 do
 		for t = 1, 16 do
-			w[t] = string.unpack(">I4", pad, i + (t - 1) * 4)
+			local j = i + (t - 1) * 4
+			local b1, b2, b3, b4 = string.byte(pad, j, j + 3)
+			w[t] = b1 * 16777216 + b2 * 65536 + b3 * 256 + b4
 		end
 		for t = 17, 64 do
 			local s0 = b32.bxor(b32.rrotate(w[t - 15], 7), b32.rrotate(w[t - 15], 18), b32.rshift(w[t - 15], 3))
@@ -1045,7 +1032,7 @@ local function fmtTtl()
 		local rem = keyExp - os.time()
 		return string.format("SAVED TTL: %dh %02dm", math.floor(rem / 3600), math.floor((rem % 3600) / 60))
 	end
-	return string.format("PASS: %s | HWID 1/1", curProv.ttl == 86400 and "24H" or "12H")
+	return string.format("KEY: %s · HWID 1/1", string.upper(curProv.tag))
 end
 
 local GNAMES = {
@@ -1440,7 +1427,9 @@ local function launchKey()
 			end
 			local isTab = d.Name == "TabIcon"
 				or (p and p:IsA("TextButton") and p.Parent and p.Parent:IsA("ScrollingFrame"))
-				or (p and p.Parent and p.Parent:IsA("TextButton") and p.Parent.Parent and p.Parent.Parent:IsA("ScrollingFrame"))
+				or (p and p.Parent and p.Parent:IsA("TextButton") and p.Parent.Parent and p.Parent.Parent:IsA(
+					"ScrollingFrame"
+				))
 				or (p and p.Name == "ButtonHolder")
 			if isTab then
 				tabIc(d)
@@ -1997,39 +1986,65 @@ local function launchKey()
 	end
 
 	local kg = kTab:AddLeftGroupbox("Key System", "key")
-	local provCard = mkCard(kg.Container, "VYNX_StepsCard", 76)
+	local provCard = mkCard(kg.Container, "VYNX_StepsCard", 62)
 	local provCap = mkTxt(
 		provCard,
 		curProv.info,
 		Enum.Font.SourceSans,
 		11,
 		rgb(168, 178, 196),
-		u2(0, 8, 0, 56),
-		u2(1, -16, 0, 15),
+		u2(0, 8, 0, 42),
+		u2(1, -16, 0, 14),
 		false
 	)
 	provCap.TextTruncate = Enum.TextTruncate.AtEnd
 
-	local function mkProvRow(yOff, name, tagTxt, plateBg, plateSt, fbCol, imName, path, url)
-		local r = Instance.new("Frame")
-		r.Size = u2(1, -16, 0, 22)
-		r.Position = u2(0, 8, 0, yOff)
-		r.BackgroundTransparency = 1
-		r.Parent = provCard
+	local provBtns = {}
+	local function setProv(idx)
+		curProv = PROVS[idx] or PROVS[1]
+		if jMod then
+			jMod.provider = curProv.id
+		end
+		provCap.Text = curProv.info
+		for i, pb in ipairs(provBtns) do
+			local on = i == idx
+			pb.b.BackgroundColor3 = on and rgb(26, 22, 42) or rgb(14, 13, 22)
+			pb.lbl.TextColor3 = on and rgb(245, 247, 255) or rgb(148, 163, 184)
+			pb.lbl.TextTransparency = on and 0 or 0.25
+			pb.s.Color = on and c1 or rgb(44, 38, 60)
+			pb.s.Transparency = on and 0 or 0.35
+		end
+		if uStat and (not keyExp or keyExp <= os.time()) then
+			uStat.Text = fmtTtl()
+		end
+	end
+
+	local function mkProvBtn(idx, pos, ssz, name, tagTxt, plateBg, plateSt, fbCol, imName, path, url)
+		local b = Instance.new("TextButton")
+		b.Name = "VYNX_ProvBtn_" .. idx
+		b.Size = ssz
+		b.Position = pos
+		b.BackgroundColor3 = rgb(14, 13, 22)
+		b.BorderSizePixel = 0
+		b.AutoButtonColor = false
+		b.Text = ""
+		b.Parent = provCard
+		mkCorner(b, 6)
+		local s = mkStroke(b, rgb(44, 38, 60), 1.0, 0.35)
 		local bdg = Instance.new("Frame")
 		bdg.Name = "VYNX_Badge_" .. tagTxt
-		bdg.Size = u2o(20, 20)
-		bdg.Position = u2(0, 0, 0.5, -10)
+		bdg.Size = u2o(18, 18)
+		bdg.Position = u2(0, 6, 0.5, -9)
 		bdg.BackgroundColor3 = plateBg
 		bdg.BorderSizePixel = 0
-		bdg.Parent = r
-		mkCorner(bdg, 5)
+		bdg.Parent = b
+		mkCorner(bdg, 4)
 		mkStroke(bdg, plateSt, 1.0, 0.2)
 		local fb = mkTxt(
 			bdg,
 			tagTxt,
 			Enum.Font.SourceSansBold,
-			10,
+			9,
 			fbCol,
 			u2(0, 0, 0, 0),
 			u2(1, 0, 1, 0),
@@ -2047,16 +2062,29 @@ local function launchKey()
 		im.ImageColor3 = rgb(255, 255, 255)
 		im.ZIndex = 3
 		im.Parent = bdg
-		mkCorner(im, 4)
+		mkCorner(im, 3)
 		bindWebImg(im, fb, path, url)
-		local nmL =
-			mkTxt(r, name, Enum.Font.SourceSans, 14, rgb(235, 238, 248), u2(0, 26, 0, 0), u2(1, -118, 1, 0), false)
-		nmL.TextTruncate = Enum.TextTruncate.AtEnd
-		return r
+		local lbl = mkTxt(
+			b,
+			name,
+			Enum.Font.SourceSansSemibold,
+			13,
+			rgb(235, 238, 248),
+			u2(0, 29, 0, 0),
+			u2(1, -34, 1, 0),
+			false
+		)
+		lbl.TextTruncate = Enum.TextTruncate.AtEnd
+		b.MouseButton1Click:Connect(function()
+			setProv(idx)
+		end)
+		provBtns[idx] = { b = b, s = s, lbl = lbl }
 	end
 
-	local lvRow = mkProvRow(
-		6,
+	mkProvBtn(
+		1,
+		u2(0, 8, 0, 7),
+		u2(0.5, -11, 0, 30),
 		"Linkvertise",
 		"LV",
 		rgb(245, 246, 250),
@@ -2066,8 +2094,10 @@ local function launchKey()
 		"VYNX/lv_logo.png",
 		"https://icon.horse/icon/linkvertise.com"
 	)
-	local llRow = mkProvRow(
-		31,
+	mkProvBtn(
+		2,
+		u2(0.5, 3, 0, 7),
+		u2(0.5, -11, 0, 30),
 		"LootLabs",
 		"LL",
 		rgb(28, 18, 48),
@@ -2077,50 +2107,6 @@ local function launchKey()
 		"VYNX/ll_logo.png",
 		"https://icon.horse/icon/lootlabs.gg"
 	)
-
-	local provBtns = {}
-	local function setProv(idx)
-		curProv = PROVS[idx] or PROVS[1]
-		if jMod then
-			jMod.provider = curProv.id
-		end
-		provCap.Text = curProv.info
-		for i, pb in ipairs(provBtns) do
-			local on = i == idx
-			pb.b.BackgroundColor3 = on and rgb(26, 22, 38) or rgb(16, 15, 22)
-			pb.b.TextColor3 = on and rgb(245, 245, 255) or rgb(148, 163, 184)
-			pb.b.TextTransparency = on and 0 or 0.35
-			pb.s.Color = on and c1 or rgb(48, 42, 65)
-		end
-		if uStat and (not keyExp or keyExp <= os.time()) then
-			uStat.Text = fmtTtl()
-		end
-	end
-
-	for i, pv in ipairs(PROVS) do
-		local par = pv.brand == "lv" and lvRow or llRow
-		local xOff = pv.dur == "12H" and -92 or -44
-		local b = Instance.new("TextButton")
-		b.Name = "VYNX_ProvBtn_" .. i
-		b.Size = u2o(44, 20)
-		b.Position = u2(1, xOff, 0.5, -10)
-		b.BackgroundColor3 = rgb(16, 15, 22)
-		b.BorderSizePixel = 0
-		b.AutoButtonColor = false
-		b.Font = Enum.Font.SourceSans
-		pcall(function()
-			b.FontFace = Font.fromEnum(Enum.Font.SourceSans)
-		end)
-		b.TextSize = 13
-		b.Text = pv.dur
-		b.Parent = par
-		mkCorner(b, 4)
-		local s = mkStroke(b, rgb(48, 42, 65), 1.0, 0)
-		b.MouseButton1Click:Connect(function()
-			setProv(i)
-		end)
-		provBtns[i] = { b = b, s = s }
-	end
 	setProv(1)
 
 	stL = kg:AddLabel("Status: Waiting for key", true)
