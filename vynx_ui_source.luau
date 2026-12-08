@@ -577,42 +577,48 @@ end
 do
 	local b64c = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
 	local B64_EMB = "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"
+	local B64_DSC = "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"
 	pcall(function()
 		if makefolder and not (isfolder and isfolder "VYNX") then
 			pcall(makefolder, "VYNX")
 		end
-		local ep = "VYNX/vynx_emblem_white_hd.png"
-		local need = true
-		if isfile and isfile(ep) and readfile then
-			local okR, cur = pcall(readfile, ep)
-			if okR and type(cur) == "string" and #cur == 5363 then
-				need = false
-			end
-		end
-		if need and writefile then
-			local b = {}
-			for i = 1, 64 do
-				b[b64c:sub(i, i)] = i - 1
-			end
-			local out = {}
-			for i = 1, #B64_EMB, 4 do
-				local c1, c2, c3, c4 =
-					B64_EMB:sub(i, i),
-					B64_EMB:sub(i + 1, i + 1),
-					B64_EMB:sub(i + 2, i + 2),
-					B64_EMB:sub(i + 3, i + 3)
-				local chunk = ((b[c1] or 0) * 262144) + ((b[c2] or 0) * 4096) + ((b[c3] or 0) * 64) + (b[c4] or 0)
-				tins(out, string.char(math.floor(chunk / 65536) % 256))
-				if c3 ~= "=" then
-					tins(out, string.char(math.floor(chunk / 256) % 256))
-				end
-				if c4 ~= "=" then
-					tins(out, string.char(chunk % 256))
+		for _, asset in ipairs {
+			{ "VYNX/vynx_emblem_white_hd.png", B64_EMB, 5363 },
+			{ "VYNX/discord_server_icon.png", B64_DSC, 1940 },
+		} do
+			local ep, encoded, length = asset[1], asset[2], asset[3]
+			local need = true
+			if isfile and isfile(ep) and readfile then
+				local okR, cur = pcall(readfile, ep)
+				if okR and type(cur) == "string" and #cur == length then
+					need = false
 				end
 			end
-			local raw = table.concat(out)
-			if #raw == 5363 then
-				pcall(writefile, ep, raw)
+			if need and writefile then
+				local b = {}
+				for i = 1, 64 do
+					b[b64c:sub(i, i)] = i - 1
+				end
+				local out = {}
+				for i = 1, #encoded, 4 do
+					local c1, c2, c3, c4 =
+						encoded:sub(i, i),
+						encoded:sub(i + 1, i + 1),
+						encoded:sub(i + 2, i + 2),
+						encoded:sub(i + 3, i + 3)
+					local chunk = ((b[c1] or 0) * 262144) + ((b[c2] or 0) * 4096) + ((b[c3] or 0) * 64) + (b[c4] or 0)
+					tins(out, string.char(math.floor(chunk / 65536) % 256))
+					if c3 ~= "=" then
+						tins(out, string.char(math.floor(chunk / 256) % 256))
+					end
+					if c4 ~= "=" then
+						tins(out, string.char(chunk % 256))
+					end
+				end
+				local raw = table.concat(out)
+				if #raw == length then
+					pcall(writefile, ep, raw)
+				end
 			end
 		end
 	end)
@@ -635,20 +641,21 @@ local function safeGA(path)
 		return nil
 	end
 	local ok, res = pcall(ga, path)
-	if ok and type(res) == "string" and #res > 0 and (res:match "^rbxasset://" or res:match "^content://") then
+	if ok and type(res) == "string" and #res > 0 and (res:match "^rbxasset://" or res:match "^rbxassetid://" or res:match "^content://" or res:match "^file://") then
 		return res
 	end
 	return nil
 end
 
+local imgCache = {}
 local function resImg(id)
 	if not id then
 		return ""
 	end
 	local sid = tostring(id):gsub("%D", "")
 	local ck = "__VYNX_RESOLVED_" .. (sid ~= "" and sid or tostring(id))
-	local cached = env[ck]
-	if type(cached) == "string" and #cached > 0 and (cached:match "^rbxassetid://" or not isMob) then
+	local cached = imgCache[ck]
+	if type(cached) == "string" and #cached > 0 then
 		return cached
 	end
 	local lmap = {
@@ -658,13 +665,17 @@ local function resImg(id)
 	local lpth = lmap[sid]
 	if lpth and isfile and isfile(lpth) then
 		local cust = safeGA(lpth)
-		if cust and (not isMob or cust:match "^rbxasset" or cust:match "^file://") then
+		if cust then
+			imgCache[ck] = cust
 			return cust
 		end
 	end
 	if #sid > 0 then
+		if sid == "88687035410708" then
+			return resImg "89681834796147"
+		end
 		local url = "rbxassetid://" .. sid
-		env[ck] = url
+		imgCache[ck] = url
 		return url
 	end
 	return tostring(id)
@@ -684,7 +695,12 @@ local function bindWebImg(im, fbLbl, path, url)
 			return false
 		end
 		im.Image = cust
-		pcall(cp.PreloadAsync, cp, { im })
+		task.spawn(function()
+			pcall(cp.PreloadAsync, cp, { im })
+			if im.Parent and im.IsLoaded and fbLbl and fbLbl.Parent then
+				fbLbl.Visible = false
+			end
+		end)
 		if im.IsLoaded or im.ContentImageSize.X > 0 then
 			if fbLbl and fbLbl.Parent then
 				fbLbl.Visible = false
@@ -734,7 +750,7 @@ task.spawn(function()
 	end
 	local pre = {
 		"rbxassetid://89681834796147",
-		"rbxassetid://88687035410708",
+		resImg "88687035410708",
 		"rbxassetid://135883070486325",
 		"rbxassetid://136111683851629",
 	}
@@ -2862,7 +2878,7 @@ local function launchKey()
 		end
 		for _, u in ipairs {
 			"rbxassetid://89681834796147",
-			"rbxassetid://88687035410708",
+			resImg "88687035410708",
 			"rbxassetid://135883070486325",
 			"rbxassetid://136111683851629",
 		} do
@@ -2878,7 +2894,7 @@ local function launchKey()
 				donePre = true
 			end)
 			local t0 = os.clock()
-			while not donePre and os.clock() - t0 < 0.85 do
+			while not donePre and os.clock() - t0 < 0.25 do
 				task.wait(0.03)
 			end
 		end
