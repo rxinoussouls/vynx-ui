@@ -3009,4 +3009,7 @@ if closed or env.__VYNX_UI_RUN ~= uRun or not chkTamper() or vSeal ~= dTag("vk:"
 end
 local SCRIPT_KEY = vk
 env.__VYNX_KEYFP = sha(SCRIPT_KEY) or SCRIPT_KEY
-return SCRIPT_KEY
+env.SCRIPT_KEY = SCRIPT_KEY
+if _G ~= env then
+	_G.SCRIPT_KEY = SCRIPT_KEY
+end
